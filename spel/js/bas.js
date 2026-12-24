@@ -93,7 +93,7 @@ export class Bas {
     else if (T.bo?.vaken && !T.igen) S.arr[r.balte] = (S.arr[r.balte] || 0) + 1;
     for (const g of r.geoder) this.tillSmaltan(g);
     if (S.sten.v !== v) Object.assign(S.sten, { v, n: 0, tagen: 0 }); S.sten.n += r.last.length; S.sum.turer++; S.sum.malm += r.last.length; S.sum.fiender += r.fiender; S.sum.stora += r.stora; if (r.kross) S.sum.kross++;
-    ut.mynt = Math.round(ut.mynt); this.far(ut.mynt, 'tur'); this.glimma(ut.glim, 'tur'); this.bocka('turer', 1); this.bocka('malm', r.last.length); this.bocka('fiender', r.fiender); this.bocka('stora', r.stora); this.ugnTid(); return ut;
+    ut.mynt = ut.rader.reduce((a, q) => a + Math.round(q.mynt), 0); ut.komet = r.komet; this.far(ut.mynt, 'tur'); this.glimma(ut.glim, 'tur'); this.bocka('turer', 1); this.bocka('malm', r.last.length); this.bocka('fiender', r.fiender); this.bocka('stora', r.stora); this.ugnTid(); return ut;
   }
 
   // ---- smältan ----

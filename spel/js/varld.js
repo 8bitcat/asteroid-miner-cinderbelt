@@ -75,7 +75,7 @@ export class Tur {
     let mx = 0, my = 0;
     if (l > .08) { const n = H(styr.x, styr.y), g = f * Math.max(.45, l); mx = styr.x / n * g; my = styr.y / n * g; p.v += vskil(Math.atan2(my, mx), p.v) * Math.min(1, dt * 11); }
     p.vx += (mx - p.vx) * k; p.vy += (my - p.vy) * k; p.x += p.vx * dt; p.y += p.vy * dt; this.gas = l > .08;
-    const d = H(p.x, p.y); if (d > this.radie) { p.x *= this.radie / d; p.y *= this.radie / d; this.kant = true; } else this.kant = false;
+    const d = H(p.x, p.y); if (d > this.radie) { p.x *= this.radie / d; p.y *= this.radie / d; if (!this.kant) this.sag('kant', {}); this.kant = true; } else this.kant = false;
     for (const s of this.stenMal()) {
       const dx = p.x - s.x, dy = p.y - s.y, q = H(dx, dy) || 1, min = s.r + p.r - 1; if (q >= min) continue;
       p.x = s.x + dx / q * min; p.y = s.y + dy / q * min; const v = (p.vx * dx + p.vy * dy) / q;

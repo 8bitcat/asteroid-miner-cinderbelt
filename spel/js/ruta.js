@@ -18,6 +18,7 @@ export function visa(d) {
   });
   const r = q1('.rull', e); r.addEventListener('scroll', merned, { passive: true }); for (const ms of [50, 350]) setTimeout(merned, ms); return e;
 }
+export function toppen() { const r = nu && inuti('.rull'); if (r) r.scrollTop = 0; }
 function merned() { if (!nu) return; const r = inuti('.rull'), m = inuti('.merned'); if (r && m) m.hidden = r.scrollHeight - r.clientHeight - r.scrollTop < 24; }
 // nytt innehåll i samma ruta, på samma ställe i listan
 export function rita(kropp, fot) { if (!nu) return; const r = inuti('.rull'), y = r.scrollTop; r.innerHTML = kropp; r.scrollTop = y; if (fot !== undefined) inuti('.fot').innerHTML = fot; merned(); }
